@@ -223,6 +223,7 @@
   /* Avant / Après (charte Claude conservée) */
   .ba-filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .ba-filters::-webkit-scrollbar{display:none}
+  .ba-filters[hidden]{display:none}
   .ba-filters button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
     font:600 .82rem/1 var(--body);padding:9px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
   .ba-filters button[aria-pressed="true"]{background:var(--gold-deep);border-color:var(--gold-deep);color:var(--bg)}
@@ -376,25 +377,25 @@
   </div>
 </section>
 
-<!-- Cas réalisés au cabinet (Avant / Après) : vitrine unique + vignettes, juste après les 2 praticiennes -->
-<section class="band" id="cas">
+<!-- Avant / Après DENTS : vitrine + vignettes (juste après les 2 praticiennes) -->
+<section class="band ba-sec" id="cas-dents" data-cats="gingival facettes blanchiment soins implant">
   <div class="in">
-    <span class="eyebrow" data-i="baE">Cas réalisés au cabinet</span>
-    <h2 class="reveal" data-i="baH">Des résultats naturels, avant et après</h2>
+    <span class="eyebrow" data-i="cdE">Cas dentaires réalisés au cabinet</span>
+    <h2 class="reveal" data-i="cdH">Des sourires naturels, avant et après</h2>
     <p class="sub" data-i="baP">Faites glisser le curseur, puis touchez une vignette pour voir un autre cas.</p>
 
-    <div class="ba-filters" id="ba-filters" role="group" aria-label="Filtrer les cas"></div>
-    <article class="ba-showcase" id="ba-show" aria-live="polite">
-      <div class="ba-frame"><div class="ba-stage" id="ba-stage"></div></div>
+    <div class="ba-filters" role="group"></div>
+    <article class="ba-showcase" aria-live="polite">
+      <div class="ba-frame"><div class="ba-stage"></div></div>
       <div class="ba-body">
-        <div class="ba-meta"><span class="tag" id="ba-tag"></span>
-          <span class="ba-count"><button type="button" class="ba-nav" id="ba-prev"></button><span id="ba-num"></span><button type="button" class="ba-nav" id="ba-next"></button></span></div>
-        <h3 id="ba-title"></h3>
-        <p id="ba-desc"></p>
-        <a class="ba-link" id="ba-cta" href="#" rel="noopener"></a>
+        <div class="ba-meta"><span class="tag ba-tag"></span>
+          <span class="ba-count"><button type="button" class="ba-nav ba-prev"></button><span class="ba-num"></span><button type="button" class="ba-nav ba-next"></button></span></div>
+        <h3 class="ba-title"></h3>
+        <p class="ba-desc"></p>
+        <a class="ba-link ba-cta" href="#" rel="noopener"></a>
       </div>
     </article>
-    <div class="ba-thumbs" id="ba-thumbs" role="group"></div>
+    <div class="ba-thumbs" role="group"></div>
     <p class="ba-note" data-i="baNote">Photographies cliniques réelles non retouchées, publiées avec accord des patients. Chaque plan de traitement dépend de l'examen au cabinet.</p>
   </div>
 </section>
@@ -428,6 +429,29 @@
       <button type="button" aria-pressed="false" data-k="f4"><b data-i="f4">Botox sourire gingival</b></button>
     </div>
     <div class="pick"><span class="pick-txt"></span><a class="btn wa pick-wa" href="#" rel="noopener" data-i="send">Envoyer</a></div>
+  </div>
+</section>
+
+<!-- Avant / Après BOTOX : section à part, juste après les soins du visage -->
+<section class="band ba-sec" id="cas-botox" data-cats="botox filler">
+  <div class="in">
+    <span class="eyebrow" data-i="cbE">Soins du visage · Botox</span>
+    <h2 class="reveal" data-i="cbH">Botox : des résultats doux et naturels</h2>
+    <p class="sub" data-i="baP">Faites glisser le curseur, puis touchez une vignette pour voir un autre cas.</p>
+
+    <div class="ba-filters" role="group"></div>
+    <article class="ba-showcase" aria-live="polite">
+      <div class="ba-frame"><div class="ba-stage"></div></div>
+      <div class="ba-body">
+        <div class="ba-meta"><span class="tag ba-tag"></span>
+          <span class="ba-count"><button type="button" class="ba-nav ba-prev"></button><span class="ba-num"></span><button type="button" class="ba-nav ba-next"></button></span></div>
+        <h3 class="ba-title"></h3>
+        <p class="ba-desc"></p>
+        <a class="ba-link ba-cta" href="#" rel="noopener"></a>
+      </div>
+    </article>
+    <div class="ba-thumbs" role="group"></div>
+    <p class="ba-note" data-i="baNote">Photographies cliniques réelles non retouchées, publiées avec accord des patients. Chaque plan de traitement dépend de l'examen au cabinet.</p>
   </div>
 </section>
 
@@ -588,16 +612,8 @@
     },
     {
       cat: 'gingival',
-      before: 'img/cas/gingival-01-avant.webp',
-      after:  'img/cas/gingival-01-apres.webp',
-      fr: { title: 'Élongation coronaire · Sourire gingival', desc: 'Rééquilibrage des proportions dents et gencives.' },
-      en: { title: 'Crown lengthening · Gummy smile', desc: 'Rebalancing tooth and gum proportions.' },
-      ar: { title: 'إطالة التاج السني · الابتسامة اللثوية', desc: 'إعادة التوازن بين أبعاد الأسنان واللثة.' }
-    },
-    {
-      cat: 'gingival',
-      before: 'img/cas/gingival-04-avant.webp',
-      after:  'img/cas/gingival-04-apres.webp',
+      before: 'img/cas/gingival-03-avant.webp',
+      after:  'img/cas/gingival-03-apres.webp',
       fr: { title: 'Élongation coronaire · Sourire gingival', desc: 'Rééquilibrage des proportions dents et gencives.' },
       en: { title: 'Crown lengthening · Gummy smile', desc: 'Rebalancing tooth and gum proportions.' },
       ar: { title: 'إطالة التاج السني · الابتسامة اللثوية', desc: 'إعادة التوازن بين أبعاد الأسنان واللثة.' }
@@ -612,8 +628,16 @@
     },
     {
       cat: 'gingival',
-      before: 'img/cas/gingival-03-avant.webp',
-      after:  'img/cas/gingival-03-apres.webp',
+      before: 'img/cas/gingival-04-avant.webp',
+      after:  'img/cas/gingival-04-apres.webp',
+      fr: { title: 'Élongation coronaire · Sourire gingival', desc: 'Rééquilibrage des proportions dents et gencives.' },
+      en: { title: 'Crown lengthening · Gummy smile', desc: 'Rebalancing tooth and gum proportions.' },
+      ar: { title: 'إطالة التاج السني · الابتسامة اللثوية', desc: 'إعادة التوازن بين أبعاد الأسنان واللثة.' }
+    },
+    {
+      cat: 'gingival',
+      before: 'img/cas/gingival-01-avant.webp',
+      after:  'img/cas/gingival-01-apres.webp',
       fr: { title: 'Élongation coronaire · Sourire gingival', desc: 'Rééquilibrage des proportions dents et gencives.' },
       en: { title: 'Crown lengthening · Gummy smile', desc: 'Rebalancing tooth and gum proportions.' },
       ar: { title: 'إطالة التاج السني · الابتسامة اللثوية', desc: 'إعادة التوازن بين أبعاد الأسنان واللثة.' }
@@ -711,7 +735,7 @@
       o4:"Des dents alignées",o4s:"Orthodontie · Aligneurs invisibles",o5:"Soigner une carie, une dent cassée",o5s:"Soins · Gencives · Dévitalisation",o6:"Consultation générale",o6s:"Contrôle · Détartrage",o7:"Traitement du sourire gingival",o7s:"Gingivectomie · Élongation coronaire",
       faceE:"Soins du visage",faceH:"Nous faisons aussi les soins du visage",f1:"Botox visage",f1s:"Botox visage",f2:"Botox bruxisme",f2s:"Botox bruxisme",f3:"Filler lèvres",f3s:"Filler lèvres",f4:"Botox sourire gingival",f4s:"Botox sourire gingival",
       pick0:"Choisissez un ou plusieurs soins",pick1:"Votre message : ",send:"Envoyer",
-      baE:"Cas réalisés au cabinet",baH:"Des résultats naturels, avant et après",baP:"Faites glisser le curseur, puis touchez une vignette pour voir un autre cas.",baPrev:"Cas précédent",baNext:"Cas suivant",vidPlay:"Lire la vidéo",
+      baE:"Cas réalisés au cabinet",cdE:"Cas dentaires réalisés au cabinet",cdH:"Des sourires naturels, avant et après",cbE:"Soins du visage · Botox",cbH:"Botox : des résultats doux et naturels",cbMsg:"Bonjour, je viens du site, j'ai vu le résultat « {c} » et je souhaite un rendez-vous pour un soin du visage.",baH:"Des résultats naturels, avant et après",baP:"Faites glisser le curseur, puis touchez une vignette pour voir un autre cas.",baPrev:"Cas précédent",baNext:"Cas suivant",vidPlay:"Lire la vidéo",
       baNote:"Photographies cliniques réelles non retouchées, publiées avec accord des patients. Chaque plan de traitement dépend de l'examen au cabinet.",
       baBefore:"Avant",baAfter:"Après",baCta:"Demander un rendez-vous pour ce soin →",baEmpty:"Photos Avant / Après à ajouter (img/cas/)",
       baMsg:"Bonjour, je viens du site, j'ai vu un cas de {c} et je souhaite prendre rendez-vous.",
@@ -743,7 +767,7 @@
       o4:"Straighter teeth",o4s:"Orthodontics · Invisible aligners",o5:"Treat a cavity or a broken tooth",o5s:"Fillings · Gums · Root canal",o6:"General consultation",o6s:"Check-up · Cleaning",o7:"Gummy smile treatment",o7s:"Gingivectomy · Crown lengthening",
       faceE:"Facial treatments",faceH:"We also offer facial treatments",f1:"Facial Botox",f1s:"Facial Botox",f2:"Botox for bruxism",f2s:"Botox for bruxism",f3:"Lip filler",f3s:"Lip filler",f4:"Botox for gummy smile",f4s:"Botox for gummy smile",
       pick0:"Choose one or more treatments",pick1:"Your message: ",send:"Send",
-      baE:"Clinic cases",baH:"Natural results, before and after",baP:"Drag the slider, then tap a thumbnail to see another case.",baPrev:"Previous case",baNext:"Next case",vidPlay:"Play the video",
+      baE:"Clinic cases",cdE:"Dental cases from our clinic",cdH:"Natural smiles, before and after",cbE:"Facial care · Botox",cbH:"Botox: soft, natural results",cbMsg:"Hello, I found you through your website, I saw the result “{c}” and would like to book a facial care appointment.",baH:"Natural results, before and after",baP:"Drag the slider, then tap a thumbnail to see another case.",baPrev:"Previous case",baNext:"Next case",vidPlay:"Play the video",
       baNote:"Real unretouched clinical photos shared with patient consent. Every treatment plan depends on an in-clinic examination.",
       baBefore:"Before",baAfter:"After",baCta:"Book a consultation for this treatment →",baEmpty:"Before / After photos to add (img/cas/)",
       baMsg:"Hello, I found you through your website, I saw a {c} case and would like to book a consultation.",
@@ -775,7 +799,7 @@
       o4:"أسنان مستقيمة",o4s:"تقويم · مصففات شفافة غير مرئية",o5:"علاج تسوس أو سن مكسورة",o5s:"علاجات · لثة · علاج العصب",o6:"استشارة عامة",o6s:"فحص · تنظيف الأسنان",o7:"علاج الابتسامة اللثوية",o7s:"قطع اللثة · إطالة التاج السني",
       faceE:"علاجات الوجه",faceH:"نقدم أيضًا علاجات الوجه",f1:"بوتوكس الوجه",f1s:"بوتوكس الوجه",f2:"بوتوكس صرير الأسنان",f2s:"بوتوكس صرير الأسنان",f3:"فيلر الشفاه",f3s:"فيلر الشفاه",f4:"بوتوكس الابتسامة اللثوية",f4s:"بوتوكس الابتسامة اللثوية",
       pick0:"اختاروا علاجًا أو أكثر",pick1:"رسالتكم: ",send:"إرسال",
-      baE:"حالات أُنجزت في العيادة",baH:"نتائج طبيعية، قبل وبعد",baP:"اسحبوا المؤشر، ثم المسوا صورة مصغّرة لرؤية حالة أخرى.",baPrev:"الحالة السابقة",baNext:"الحالة التالية",vidPlay:"تشغيل الفيديو",
+      baE:"حالات أُنجزت في العيادة",cdE:"حالات أسنان أُنجزت في العيادة",cdH:"ابتسامات طبيعية، قبل وبعد",cbE:"علاجات الوجه · بوتوكس",cbH:"بوتوكس: نتائج ناعمة وطبيعية",cbMsg:"السلام عليكم، وجدتكم عبر الموقع، شاهدت نتيجة «{c}» وأرغب في موعد لعلاج الوجه.",baH:"نتائج طبيعية، قبل وبعد",baP:"اسحبوا المؤشر، ثم المسوا صورة مصغّرة لرؤية حالة أخرى.",baPrev:"الحالة السابقة",baNext:"الحالة التالية",vidPlay:"تشغيل الفيديو",
       baNote:"صور سريرية حقيقية دون تعديل، منشورة بموافقة المرضى. كل خطة علاج تُحدَّد بعد الفحص في العيادة.",
       baBefore:"قبل",baAfter:"بعد",baCta:"طلب موعد لهذا العلاج ←",baEmpty:"صور قبل / بعد للإضافة (img/cas/)",
       baMsg:"السلام عليكم، وجدتكم عبر الموقع، شاهدت حالة {c} وأرغب في موعد للاستشارة.",
@@ -797,7 +821,6 @@
   };
 
   let L = 'fr';
-  let activeCat = 'all';
 
   /* --- Sélection des prestations → WhatsApp --- */
   const chips = [...document.querySelectorAll('.offers button')];
@@ -829,111 +852,119 @@
     updatePick();
   }));
 
-  /* --- Avant / Après : vitrine unique + vignettes --- */
-  const BA_ORDER = ['facettes','blanchiment','gingival','implant','soins','botox','filler'];
-  const baFilters = document.getElementById('ba-filters');
-  const baStage = document.getElementById('ba-stage');
-  const baThumbs = document.getElementById('ba-thumbs');
-  const $ba = id => document.getElementById('ba-' + id);
-  let baIdx = 0, baPos = 50;
-  const baList = () => activeCat === 'all' ? CASES : CASES.filter(c => c.cat === activeCat);
+  /* --- Avant / Après : 2 vitrines (dents / botox), chacune avec filtres + vignettes --- */
   const ratioNum = r => { const m = String(r || '4/3').split('/'); return (+m[0]) / (+(m[1] || 1)) || 4/3; };
-  function baSet(v){
-    baPos = Math.max(0, Math.min(100, v));
-    const w = baStage.querySelector('.ba-after-wrap'), l = baStage.querySelector('.ba-line'), k = baStage.querySelector('.ba-knob');
-    if(!w) return;
-    w.style.clipPath = 'inset(0 0 0 ' + baPos + '%)';
-    l.style.left = k.style.left = baPos + '%';
-    k.setAttribute('aria-valuenow', String(Math.round(baPos)));
-  }
-  /* glisser : capture du doigt sur la photo, défilement vertical de la page laissé libre (touch-action: pan-y) */
-  let baDrag = null;
-  const baFromX = x => { const r = baStage.getBoundingClientRect(); baSet((x - r.left) / r.width * 100); };
-  baStage.addEventListener('pointerdown', e => {
-    if(!baStage.querySelector('.ba-knob') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    baDrag = e.pointerId;
-    try{ baStage.setPointerCapture(e.pointerId); }catch(_){}
-    baFromX(e.clientX);
-    if(e.pointerType === 'mouse') e.preventDefault();
-  });
-  baStage.addEventListener('pointermove', e => { if(baDrag === e.pointerId) baFromX(e.clientX); });
-  ['pointerup','pointercancel','lostpointercapture'].forEach(ev => baStage.addEventListener(ev, () => { baDrag = null; }));
-  baStage.addEventListener('keydown', e => {
-    const step = {ArrowLeft:-5, ArrowRight:5, Home:-100, End:100}[e.key];
-    if(step !== undefined){ e.preventDefault(); baSet(baPos + step); }
-  });
   function baPreload(item){ if(item && item.after){ [item.before, item.after].forEach(src => { const im = new Image(); im.decoding = 'async'; im.src = src; }); } }
-  function baShow(i){
-    const d = T[L], list = baList();
-    if(!list.length) return;
-    baIdx = (i + list.length) % list.length;
-    const item = list[baIdx], copy = item[L] || item.fr;
-    const r = item.ratio || '4/3';
-    baStage.style.aspectRatio = r;
-    baStage.style.width = 'min(100%, calc(var(--mh) * ' + ratioNum(r) + '))';
-    baStage.classList.toggle('ba-split', item.layout === 'split');
-    if(item.layout === 'split'){
-      baStage.innerHTML =
-        '<img src="' + item.before + '" alt="' + copy.title + ' — ' + d.baBefore + '" decoding="async">' +
-        '<img src="' + item.after + '" alt="' + copy.title + ' — ' + d.baAfter + '" decoding="async">' +
-        '<span class="ba-pill before">' + d.baBefore + '</span><span class="ba-pill after">' + d.baAfter + '</span>';
-    } else {
-      baStage.innerHTML =
-        '<img src="' + item.before + '" alt="' + copy.title + ' — ' + d.baBefore + '" decoding="async">' +
-        '<div class="ba-after-wrap"><img src="' + item.after + '" alt="' + copy.title + ' — ' + d.baAfter + '" decoding="async"></div>' +
-        '<span class="ba-pill before">' + d.baBefore + '</span><span class="ba-pill after">' + d.baAfter + '</span>' +
-        '<div class="ba-line"></div>' +
-        '<div class="ba-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-label="' + copy.title + '">↔</div>';
-      baSet(50);
+  function makeGallery(root){
+    const ORDER = root.dataset.cats.split(' ');
+    const MINE = ORDER.flatMap(o => CASES.filter(c => c.cat === o));
+    const q = c => root.querySelector('.ba-' + c);
+    const filters = q('filters'), stage = q('stage'), thumbs = q('thumbs');
+    const isBotox = root.id === 'cas-botox';
+    let cat = 'all', idx = 0, pos = 50, drag = null;
+    const list = () => cat === 'all' ? MINE : MINE.filter(c => c.cat === cat);
+    function set(v){
+      pos = Math.max(0, Math.min(100, v));
+      const w = stage.querySelector('.ba-after-wrap'), l = stage.querySelector('.ba-line'), k = stage.querySelector('.ba-knob');
+      if(!w) return;
+      w.style.clipPath = 'inset(0 0 0 ' + pos + '%)';
+      l.style.left = k.style.left = pos + '%';
+      k.setAttribute('aria-valuenow', String(Math.round(pos)));
     }
-    $ba('tag').textContent = d.baCats[item.cat] || item.cat;
-    $ba('num').textContent = (baIdx + 1) + ' / ' + list.length;
-    $ba('title').textContent = copy.title;
-    $ba('desc').textContent = copy.desc;
-    const cta = $ba('cta');
-    cta.href = WA + encodeURIComponent(d.baMsg.replace('{c}', copy.title));
-    cta.textContent = d.baCta;
-    if(!isMobile) cta.target = '_blank'; else cta.removeAttribute('target');
-    [...baThumbs.children].forEach((t, k) => t.setAttribute('aria-current', String(k === baIdx)));
-    const at = baThumbs.children[baIdx];
-    if(at && baThumbs.scrollWidth > baThumbs.clientWidth){
-      const sr = baThumbs.getBoundingClientRect(), tr = at.getBoundingClientRect();
-      baThumbs.scrollBy({left: (tr.left + tr.width / 2) - (sr.left + sr.width / 2), behavior: reduce ? 'auto' : 'smooth'});
+    /* glisser : capture du doigt sur la photo, défilement vertical de la page laissé libre (touch-action: pan-y) */
+    const fromX = x => { const r = stage.getBoundingClientRect(); set((x - r.left) / r.width * 100); };
+    stage.addEventListener('pointerdown', e => {
+      if(!stage.querySelector('.ba-knob') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      drag = e.pointerId;
+      try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+      fromX(e.clientX);
+      if(e.pointerType === 'mouse') e.preventDefault();
+    });
+    stage.addEventListener('pointermove', e => { if(drag === e.pointerId) fromX(e.clientX); });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(ev => stage.addEventListener(ev, () => { drag = null; }));
+    stage.addEventListener('keydown', e => {
+      const step = {ArrowLeft:-5, ArrowRight:5, Home:-100, End:100}[e.key];
+      if(step !== undefined){ e.preventDefault(); set(pos + step); }
+    });
+    function show(i){
+      const d = T[L], ls = list();
+      if(!ls.length) return;
+      idx = (i + ls.length) % ls.length;
+      const item = ls[idx], copy = item[L] || item.fr;
+      const r = item.ratio || '4/3';
+      stage.style.aspectRatio = r;
+      stage.style.width = 'min(100%, calc(var(--mh) * ' + ratioNum(r) + '))';
+      stage.classList.toggle('ba-split', item.layout === 'split');
+      if(item.layout === 'split'){
+        stage.innerHTML =
+          '<img src="' + item.before + '" alt="' + copy.title + ' — ' + d.baBefore + '" decoding="async">' +
+          '<img src="' + item.after + '" alt="' + copy.title + ' — ' + d.baAfter + '" decoding="async">' +
+          '<span class="ba-pill before">' + d.baBefore + '</span><span class="ba-pill after">' + d.baAfter + '</span>';
+      } else {
+        stage.innerHTML =
+          '<img src="' + item.before + '" alt="' + copy.title + ' — ' + d.baBefore + '" decoding="async">' +
+          '<div class="ba-after-wrap"><img src="' + item.after + '" alt="' + copy.title + ' — ' + d.baAfter + '" decoding="async"></div>' +
+          '<span class="ba-pill before">' + d.baBefore + '</span><span class="ba-pill after">' + d.baAfter + '</span>' +
+          '<div class="ba-line"></div>' +
+          '<div class="ba-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-label="' + copy.title + '">↔</div>';
+        set(50);
+      }
+      q('tag').textContent = d.baCats[item.cat] || item.cat;
+      q('num').textContent = (idx + 1) + ' / ' + ls.length;
+      q('title').textContent = copy.title;
+      q('desc').textContent = copy.desc;
+      const cta = q('cta');
+      cta.href = WA + encodeURIComponent((isBotox ? d.cbMsg : d.baMsg).replace('{c}', copy.title));
+      cta.textContent = d.baCta;
+      if(!isMobile) cta.target = '_blank'; else cta.removeAttribute('target');
+      [...thumbs.children].forEach((t, k) => t.setAttribute('aria-current', String(k === idx)));
+      const at = thumbs.children[idx];
+      if(at && thumbs.scrollWidth > thumbs.clientWidth){
+        const sr = thumbs.getBoundingClientRect(), tr = at.getBoundingClientRect();
+        thumbs.scrollBy({left: (tr.left + tr.width / 2) - (sr.left + sr.width / 2), behavior: reduce ? 'auto' : 'smooth'});
+      }
+      baPreload(ls[(idx + 1) % ls.length]);
     }
-    baPreload(list[(baIdx + 1) % list.length]);
+    function render(){
+      const d = T[L];
+      const rtl = L === 'ar';
+      const cats = ORDER.filter(c => MINE.some(x => x.cat === c));
+      filters.innerHTML = '';
+      filters.hidden = cats.length < 2;
+      filters.setAttribute('aria-label', d.baH);
+      if(cats.length > 1) ['all', ...cats].forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = d.baCats[c] || c;
+        btn.setAttribute('aria-pressed', String(cat === c));
+        btn.addEventListener('click', () => { if(cat !== c){ cat = c; idx = 0; render(); } });
+        filters.appendChild(btn);
+      });
+      const prev = q('prev'), next = q('next');
+      prev.textContent = rtl ? '›' : '‹'; next.textContent = rtl ? '‹' : '›';
+      prev.setAttribute('aria-label', d.baPrev); next.setAttribute('aria-label', d.baNext);
+      thumbs.setAttribute('aria-label', d[isBotox ? 'cbH' : 'cdH']);
+      thumbs.innerHTML = '';
+      list().forEach((item, k) => {
+        const copy = item[L] || item.fr;
+        const t = document.createElement('button');
+        t.type = 'button';
+        t.setAttribute('aria-label', (k + 1) + '. ' + copy.title);
+        t.innerHTML = '<img src="' + item.after + '" alt="" loading="lazy" decoding="async">';
+        t.addEventListener('click', () => show(k));
+        thumbs.appendChild(t);
+      });
+      show(idx);
+    }
+    q('prev').addEventListener('click', () => show(idx - 1));
+    q('next').addEventListener('click', () => show(idx + 1));
+    return render;
   }
+  const galleries = [...document.querySelectorAll('.ba-sec')].map(makeGallery);
   function renderCases(){
-    const d = T[L];
-    const rtl = L === 'ar';
-    const cats = ['all', ...BA_ORDER.filter(c => CASES.some(x => x.cat === c))];
-    baFilters.innerHTML = '';
-    cats.forEach(cat => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = d.baCats[cat] || cat;
-      btn.setAttribute('aria-pressed', String(activeCat === cat));
-      btn.addEventListener('click', () => { if(activeCat !== cat){ activeCat = cat; baIdx = 0; renderCases(); } });
-      baFilters.appendChild(btn);
-    });
-    const prev = $ba('prev'), next = $ba('next');
-    prev.textContent = rtl ? '›' : '‹'; next.textContent = rtl ? '‹' : '›';
-    prev.setAttribute('aria-label', d.baPrev); next.setAttribute('aria-label', d.baNext);
-    baThumbs.setAttribute('aria-label', d.baH);
-    document.querySelectorAll('.vplay').forEach(v => v.setAttribute('aria-label', d.vidPlay));
-    baThumbs.innerHTML = '';
-    baList().forEach((item, k) => {
-      const copy = item[L] || item.fr;
-      const t = document.createElement('button');
-      t.type = 'button';
-      t.setAttribute('aria-label', (k + 1) + '. ' + copy.title);
-      t.innerHTML = '<img src="' + item.after + '" alt="" loading="lazy" decoding="async">';
-      t.addEventListener('click', () => baShow(k));
-      baThumbs.appendChild(t);
-    });
-    baShow(baIdx);
+    document.querySelectorAll('.vplay').forEach(v => v.setAttribute('aria-label', T[L].vidPlay));
+    galleries.forEach(r => r());
   }
-  $ba('prev').addEventListener('click', () => baShow(baIdx - 1));
-  $ba('next').addEventListener('click', () => baShow(baIdx + 1));
 
   /* --- Formulaires diaspora & devis --- */
   document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
