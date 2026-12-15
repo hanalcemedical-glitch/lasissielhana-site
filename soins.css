@@ -1,0 +1,125 @@
+/* Pages soins — même charte que index.html (palette or + mode sombre, Cinzel / Belleza / Inter). */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --surface:#FBF7EE; --ink:#1E1A14; --ink-soft:#6B5F4C;
+  --gold-deep:#7A5A28; --gold:#A98444; --gold-light:#C9A563; --cream:#F4E8C6; --line:#EADFC4;
+  --night:#14110C; --night-ink:#F4E8C6;
+  --wa:#15803D; --wa-ink:#FFFFFF; --eyebrow:#7A5A28;
+  --display:"Cinzel","Times New Roman",serif;
+  --accent:"Belleza","Gill Sans",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0D0B08; --surface:#17130D; --ink:#F4E8C6; --ink-soft:#BFAE8A;
+  --gold-deep:#E9D7A6; --gold:#C9A563; --gold-light:#A98444; --cream:#2A2216; --line:#2E2619;
+  --night:#1C170F; --night-ink:#F4E8C6; --wa:#25C266; --wa-ink:#06301B; --eyebrow:#C9A563; color-scheme:dark}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25;font-weight:600}
+h2{font-size:clamp(1.3rem,4.8vw,1.8rem)}
+h3{font-size:1.02rem;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-family:var(--accent);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--eyebrow)}
+.sub{color:var(--ink-soft)}
+.band{padding-block:40px}
+.band .in{display:flex;flex-direction:column;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;
+  font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--gold-light);color:var(--gold-deep);background:var(--bg);font-family:inherit}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:var(--wa-ink)}
+
+/* Barre du haut */
+.top{background:#14110C;border-bottom:1px solid rgba(201,165,99,.35)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#F4E8C6;min-width:0}
+.brand img{width:34px;height:34px;border-radius:50%;flex:none}
+.brand span{font-family:"Cinzel",serif;font-size:.95rem;letter-spacing:.08em;background:linear-gradient(180deg,#F4E8C6,#C9A563 60%,#A98444);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .home{flex:none;font-size:.82rem;color:#E9D7A6;text-decoration:none;border:1px solid rgba(201,165,99,.55);border-radius:999px;padding:7px 12px}
+
+/* Fil d'Ariane */
+.crumbs{font-size:.78rem;color:var(--ink-soft);padding-top:14px}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs li+li::before{content:"›";margin-inline-end:6px;color:var(--gold)}
+.crumbs a{color:var(--gold-deep);text-decoration:none}
+
+/* En-tête de page */
+.intro{padding-block:22px 34px}
+.intro .in{display:flex;flex-direction:column;gap:14px}
+.intro h1{font-size:clamp(1.6rem,6.4vw,2.4rem);color:var(--ink)}
+.intro .lead{font-size:1.05rem;color:var(--ink-soft);max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Contenu */
+.content p{max-width:65ch}
+.content ul,.content ol{margin:0;padding-inline-start:1.2em;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.content li::marker{color:var(--gold)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;counter-increment:s;align-items:start}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-light);display:grid;place-items:center;font-family:"Cinzel",serif;color:var(--gold-deep)}
+.steps b{display:block}
+.steps span{font-size:.92rem;color:var(--ink-soft)}
+
+/* Avant / Après (statique) */
+.ba{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ba .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--gold)}
+.ba .pair div{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cream)}
+.ba .pair img{width:100%;height:100%;object-fit:cover}
+.ba .pill{position:absolute;top:8px;left:8px;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(20,17,12,.62);color:#F4E8C6}
+.ba figcaption{padding:12px 14px;font-size:.8rem;color:var(--ink-soft)}
+.ba figcaption a{color:var(--gold-deep)}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:0 16px}
+.faq summary{cursor:pointer;list-style:none;padding-block:14px;padding-inline-end:30px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);color:var(--gold-deep);font-size:1.25rem;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:14px;color:var(--ink-soft);font-size:.93rem}
+
+/* Autres soins */
+.others{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.others a{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.others a b{font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.25}
+.others a small{font-size:.78rem;color:var(--ink-soft)}
+.others a.home-card{grid-column:1/-1;text-align:center;border-color:var(--gold-light)}
+
+/* Bandeau sombre (venir au cabinet) */
+.night{background:var(--night);color:var(--night-ink)}
+.night .eyebrow{color:var(--gold-light)}
+.night .sub{color:color-mix(in srgb,var(--night-ink) 75%,transparent)}
+.night .btn:not(.wa){background:transparent;color:#E9D7A6;border-color:#C9A563}
+.addr small{display:block;opacity:.75;font-size:.85rem}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:.88rem;color:#E9D7A6;text-decoration:none;border:1px solid rgba(201,165,99,.55);border-radius:999px;padding:8px 12px}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.docs div{border:1px solid rgba(201,165,99,.45);border-radius:16px;padding:12px 8px}
+.docs b{font-family:"Cinzel",serif;display:block}
+.docs small{opacity:.75}
+
+footer{font-size:.8rem;color:var(--ink-soft);text-align:center;padding-block:24px;padding-inline:16px}
+
+/* Dock (identique à l'accueil) */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock nav{max-width:760px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.dock a{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:14px;font-weight:600;
+  font-size:.92rem;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+.dock a.wa{background:var(--wa);border-color:var(--wa);color:var(--wa-ink)}
+.dock svg{width:18px;height:18px;flex:none}
+
+@media (max-width:640px){
+  .band{padding-block:30px}
+  .top .home{padding:6px 10px;font-size:.78rem}
+  .brand span{font-size:.82rem}
+}
+@media (max-width:360px){.others{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
