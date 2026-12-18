@@ -531,6 +531,7 @@
 
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal.pre{transform:none}}
   </style>
+<script src="posthog.js"></script>
 </head>
 <body>
 
@@ -785,6 +786,7 @@
   // Redirection WhatsApp fiable sur iPhone (Safari + Instagram WebView), Android, Windows et macOS
   function openWA(text){
     const url = WA + encodeURIComponent(text);
+    if(window.lehTrackWA) window.lehTrackWA();
     if(isMobile){
       window.location.href = url;
       return;
